@@ -725,25 +725,6 @@ def analyze(inp: AnalyzeInput, user: dict = Depends(require_user)):
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-@app.get("/cloud-config.js")
-def cloud_config_js():
-    """前端云服务公开配置（endpoint + publishableKey，均来自 publicConfig，可放前端源码）。"""
-    path = os.path.join(HERE, "cloud-config.js")
-    with open(path, encoding="utf-8") as f:
-        return HTMLResponse(f.read(), media_type="application/javascript")
-
-
-@app.get("/wb-cloud-sdk.js")
-def wb_cloud_sdk_js():
-    """WorkBuddy 云 SDK 的本地副本（与 CDN 同一份官方 bundle）。
-    作用：CDN（jsdelivr）在部分网络下不稳定，同源兜底保证登录组件永远加载得到。"""
-    path = os.path.join(HERE, "wb-cloud-sdk.js")
-    if not os.path.exists(path):
-        return HTMLResponse("// SDK 本地副本缺失", status_code=404, media_type="application/javascript")
-    with open(path, encoding="utf-8") as f:
-        return HTMLResponse(f.read(), media_type="application/javascript")
-
-
 def _serve_index():
     with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
         html = f.read()

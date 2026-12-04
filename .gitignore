@@ -1,0 +1,15 @@
+# 本地数据与密钥，不进版本库
+*.db
+*.db-shm
+*.db-wal
+llm_config.json
+cloud_config.json
+*_cache.json
+.kline_cache.json
+
+# 运行产物
+__pycache__/
+*.pyc
+*.log
+.venv/
+venv/
